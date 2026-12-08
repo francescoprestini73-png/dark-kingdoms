@@ -1,0 +1,2 @@
+// K20.04 eligible victories only; no combat or elapsed time. Models the extra Tier reward branch.
+export function simulate(seed){let x=seed>>>0;const r=()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296};let mask=0,n=0,first=0,own=0,foreign=0;while(mask!==255&&n<100000){n++;if(r()<.1){let good=r()<.75;if(!good)good=Math.floor(r()*4)===0;let slot=Math.floor(r()*8);if(good){own++;if(!first)first=n;mask|=1<<slot}else foreign++}}return {n,first,own,foreign,complete:mask===255}}
