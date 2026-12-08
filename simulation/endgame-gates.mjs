@@ -1,0 +1,2 @@
+// K20.08 conditional resource and power bounds; excludes HP, Titan occupation and elapsed combat.
+export function audit(){let coins=5050-100-50-1000,dragon=250+25*50,ships=6250,astral=ships*2;return {olympus:{initial:5050,firstProvince:1150,remaining:coins},dragon:{cost:dragon,power:25010},astral:{ships,cost:astral,power:625000},maxAstral:100000*100*3,maxMultiverse:100000*100*3*4,world50:4500*50**2,world100:4500*100**2,eternity10000:7500*10000,techFor50:Math.ceil((4500*50**2/625000-1)*1000),waitMinutes:Math.max(0,dragon+astral-coins)}}
