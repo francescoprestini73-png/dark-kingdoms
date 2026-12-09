@@ -261,7 +261,7 @@ function staffRoles(h){let rest=commanders().filter(x=>!h||x.id!==h.id).sort((a,
 function arenaManaMax(){return Math.max(10,Math.floor(s.lv)*10)}
 function arenaManaTick(now=Date.now()){let k=armyState(),cap=arenaManaMax();if(!Number.isFinite(k.arenaMana)||!Number.isFinite(k.arenaClock)){k.arenaMana=cap;k.arenaClock=now}let dt=Math.max(0,now-k.arenaClock);k.arenaMana=Math.min(cap,Math.max(0,k.arenaMana)+cap*.05*dt/60000);k.arenaClock=Math.max(k.arenaClock,now);return k.arenaMana}
 const militaryPotionSizes=[80,200,500,1000,5000,10000];
-function militaryPotionState(mode){let k=armyState();k.manaPotions??={};let key=mode==='challenge'?'arena':'war';return k.manaPotions[key]??={stock:{},autoUse:true,autoBuy:true}}
+function militaryPotionState(mode){let k=armyState();k.manaPotions??={};let key=mode==='challenge'?'arena':'war',p=k.manaPotions[key]??={stock:{},autoUse:true,autoBuy:true};if(!p.dungeonCloneMigrated){p.dungeonCloneMigrated=true;p.autoBuy=true;p.autoUse=true}return p}
 function militaryPotionPrice(n){return n*12}
 function militaryPotionTrade(mode,n,q,buy){let p=militaryPotionState(mode),cost=(buy?militaryPotionPrice(n):Math.floor(militaryPotionPrice(n)*.7))*q,old=p.stock[n]||0;if(!militaryPotionSizes.includes(n)||!Number.isSafeInteger(q)||q<1||!Number.isSafeInteger(cost)|| (buy?(s.gold<cost||!Number.isSafeInteger(old+q)):(old<q||!Number.isSafeInteger(s.gold+cost))))return false;s.gold+=buy?-cost:cost;p.stock[n]=old+(buy?q:-q);return true}
 function militaryPotionUse(mode,n,now=Date.now()){let p=militaryPotionState(mode),v=operationMana(mode,now),cap=operationCap(mode);if(!(p.stock[n]>0)||v>=cap)return false;p.stock[n]--;armyState()[mode==='challenge'?'arenaMana':'warMana']=Math.min(cap,v+n);return true}
